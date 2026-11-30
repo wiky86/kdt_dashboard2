@@ -1,7 +1,7 @@
 # KDT 데이터 수집기
 
 고용24 웹페이지를 크롤링해서 K-디지털 트레이닝(KDT) 전체 과정의 회차별 데이터를
-Supabase `training_sessions` 테이블에 저장합니다. GitHub Actions가 **매주 월요일 새벽 3시 17분(KST)** 에 자동 실행합니다.
+Supabase `training_sessions` 테이블에 저장합니다. GitHub Actions가 **매주 월요일 새벽 3시 17분(KST)** 에 평소 수집(normal)을, **2주에 한 번 목요일 새벽 3시 17분**에 과거까지 다시 훑는 backfill을 자동 실행합니다.
 
 ## 어떻게 동작하나
 
