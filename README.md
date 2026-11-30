@@ -58,7 +58,7 @@
 ### 데이터 수집·저장
 - 수집 범위: 고용24 K-디지털 트레이닝(KDT) 전체 과정, 회차 단위
 - 저장소: Supabase `training_sessions` 테이블
-- 실행: GitHub Actions, 매주 월요일 새벽 3시 17분(KST)
+- 실행: GitHub Actions, 매주 월요일 새벽 3시 17분(KST) 평소 수집 + 2주마다 목요일 새벽 3시 17분 backfill
 - 처음 설정 방법은 [crawler/README.md](crawler/README.md) 참고
 
 ### 데이터 구조

@@ -2,8 +2,10 @@ name: KDT 데이터 수집
 
 on:
   schedule:
-    # 매주 월요일 새벽 3시 17분 KST = 일요일 18:17 UTC
+    # 매주 월요일 새벽 3시 17분 KST = 일요일 18:17 UTC → normal
     - cron: "17 18 * * 0"
+    # 목요일 새벽 3시 17분 KST = 수요일 18:17 UTC → 격주로 backfill (2주에 한 번)
+    - cron: "17 18 * * 3"
   workflow_dispatch:
     inputs:
       mode:
@@ -37,20 +39,42 @@ jobs:
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       PYTHONUNBUFFERED: "1"
     steps:
+      - name: 실행 방식 결정
+        id: plan
+        run: |
+          mode="${{ github.event.inputs.mode || 'normal' }}"
+          run=true
+          if [ "${{ github.event.schedule }}" = "17 18 * * 3" ]; then
+            mode=backfill
+            # 1970-01-01 이후 주 번호의 짝·홀로 격주를 정한다 (연말에 주 번호가 끊겨도 정확히 2주 간격)
+            week=$(( $(date -u +%s) / 604800 ))
+            if [ $((week % 2)) -ne 0 ]; then
+              run=false
+              echo "::notice title=backfill 건너뜀::격주 실행이라 이번 주는 쉬고 다음 주 목요일에 실행합니다."
+            fi
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "실행 방식: $mode / 실행: $run"
+
       - uses: actions/checkout@v4
+        if: steps.plan.outputs.run == 'true'
 
       - uses: actions/setup-python@v5
+        if: steps.plan.outputs.run == 'true'
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: crawler/requirements.txt
 
       - name: 패키지 설치
+        if: steps.plan.outputs.run == 'true'
         run: |
           pip install -r crawler/requirements.txt
           python -m playwright install --with-deps chromium
 
       - name: 시크릿 확인
+        if: steps.plan.outputs.run == 'true'
         run: |
           missing=""
           [ -z "$SUPABASE_URL" ] && missing="$missing SUPABASE_URL"
@@ -61,8 +85,9 @@ jobs:
           fi
 
       - name: 수집 실행
+        if: steps.plan.outputs.run == 'true'
         run: |
-          mode="${{ github.event.inputs.mode || 'normal' }}"
+          mode="${{ steps.plan.outputs.mode }}"
           pages="${{ github.event.inputs.max_pages }}"
           mkdir -p out
           case "$mode" in
@@ -74,7 +99,7 @@ jobs:
           esac
 
       - name: 결과 파일 보관
-        if: always()
+        if: always() && steps.plan.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: kdt-collect-${{ github.run_id }}
