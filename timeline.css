@@ -2,7 +2,7 @@
    밝은 아이보리 배경, 진한 네이비 텍스트, 파란 신호색. 보라 그라데이션 제거. */
 :root{
   --bg-body:#fbfaf7;
-  --gradient-header:#1c2b3a;
+  --gradient-header:#fbfaf7;
   --gradient-primary:#2563eb;
   --primary-50:#eff6ff;
   --primary-100:#dbeafe;
@@ -15,9 +15,9 @@
 body{background:#fbfaf7;color:#1c2b3a}
 
 /* 상단 기관 표기 바: 제목과 중복되지 않게 작게 축소 */
-.header{background:transparent;box-shadow:none;border-radius:0;margin-bottom:10px;padding:6px 2px 14px;border-bottom:1px solid #e7e2d6}
+.header{background:#fbfaf7;color:#1c2b3a;box-shadow:none;border-radius:0;margin-bottom:10px;padding:6px 2px 14px;border-bottom:1px solid #e7e2d6}
 .header::before,.header::after{display:none}
-.header h1{font-size:13px;font-weight:700;color:#5b6b7c;letter-spacing:.02em}
+.header h1{font-size:13px;font-weight:700;color:#1c2b3a;letter-spacing:.02em}
 .header h1 i{font-size:14px;color:#2563eb}
 .header .btn{background:#fff;color:#1c2b3a;border:1px solid #ddd6c6;backdrop-filter:none;font-size:13px}
 .header .btn:hover{background:#eff6ff;border-color:#bfdbfe;box-shadow:none}
