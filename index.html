@@ -6,6 +6,7 @@
     <title>유비온 디지털교육센터</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="timeline.css">
 </head>
 <body>
     <div class="container">
@@ -27,7 +28,41 @@
                 </button>
             </div>
         </div>
-        
+
+        <!-- 개강 타임라인 -->
+        <section class="tl-intro" aria-label="개강일 분포">
+            <div class="tl-eyebrow">START DATE MAP · K-DIGITAL TRAINING</div>
+            <h2>언제 개강하는지가 먼저 보입니다.</h2>
+            <p>고용24 KDT 과정 회차를 개강 시점으로 나눴습니다. 구간을 누르면 그 기간에 개강하는 회차만 봅니다.</p>
+        </section>
+        <section class="tl-card" aria-label="개강 구간별 회차 분포">
+            <div class="tl-head"><span>오늘</span><span id="tl-total">개강 예정 회차 분포</span><span>이후</span></div>
+            <div class="tl-bar" role="group" aria-label="개강 구간별 회차 보기">
+                <button type="button" class="tl-seg tl-seg--urgent" data-range="0" aria-label="30일 이내 개강 회차 보기">
+                    <strong>30일 이내</strong><small id="tl-count-0">—회차 · 곧 개강</small>
+                </button>
+                <button type="button" class="tl-seg tl-seg--soon" data-range="1" aria-label="31일에서 90일 사이 개강 회차 보기">
+                    <strong>31–90일</strong><small id="tl-count-1">—회차</small>
+                </button>
+                <button type="button" class="tl-seg tl-seg--later" data-range="2" aria-label="90일 이후 개강 회차 보기">
+                    <strong>90일 이후</strong><small id="tl-count-2">—회차 · 여유 있음</small>
+                </button>
+            </div>
+            <div class="tl-scale"><span>D-30</span><span>구간을 누르면 개강일 필터가 적용됩니다</span><span>D-90</span></div>
+        </section>
+        <section class="tl-grid" aria-label="데이터 요약">
+            <div class="tl-box">
+                <h3>데이터 한눈에</h3>
+                <div class="tl-line"><span>전체 회차</span><b id="tl-sessions">—회차</b></div>
+                <div class="tl-line"><span>훈련기관</span><b id="tl-institutions">—곳</b></div>
+                <div class="tl-line"><span>NCS직무</span><b id="tl-jobs">—개</b></div>
+            </div>
+            <div class="tl-box tl-box--big">
+                <div class="tl-big" id="tl-big">—</div>
+                <p>회차가 30일 안에 개강합니다.<br>위 막대의 붉은 구간을 눌러 바로 목록으로 들어갑니다.</p>
+            </div>
+        </section>
+
         <!-- 메인 콘텐츠 -->
         <div class="card">
             <div class="card-header-row">
@@ -41,7 +76,7 @@
                     </button>
                 </div>
             </div>
-            
+
             <!-- 검색 폼 -->
             <div class="form-row-3">
                 <div class="form-group">
@@ -63,7 +98,7 @@
                     </select>
                 </div>
             </div>
-            
+
             <div class="form-row-3">
                 <div class="form-group">
                     <label class="form-label">NCS직무</label>
@@ -88,11 +123,11 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- 고급 필터 -->
             <div class="filter-section">
                 <div class="filter-title filter-title--toggle" onclick="toggleAdvancedFilters()">
-                    <i class="fas fa-filter"></i> 고급 필터 
+                    <i class="fas fa-filter"></i> 고급 필터
                     <i class="fas fa-chevron-down chevron-icon" id="advancedFilterIcon"></i>
                 </div>
                 <div id="advancedFilters" style="display: none;">
@@ -122,7 +157,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- 내보내기 버튼들 -->
             <div class="flex-end mt-16">
                 <button class="btn" onclick="exportToExcel()" id="exportExcelBtn" style="display: none;">
@@ -132,7 +167,7 @@
                     <i class="fas fa-file-pdf"></i> PDF 내보내기
                 </button>
             </div>
-            
+
             <!-- 검색 결과 -->
             <div id="searchResults">
                 <div class="loading">
@@ -142,9 +177,10 @@
             </div>
         </div>
     </div>
-    
+
     <script src="config.js"></script>
     <script src="data.js"></script>
     <script src="script.js"></script>
+    <script src="timeline.js"></script>
 </body>
 </html>
