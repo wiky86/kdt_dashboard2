@@ -56,7 +56,9 @@
     var suffix = ['회차 · 곧 개강', '회차', '회차 · 여유 있음'];
     var segs = document.querySelectorAll('.tl-seg');
     counts.forEach(function (count, i) {
-      setText('tl-count-' + i, fmt(count) + suffix[i]);
+      /* 비중이 작은 구간은 접미사를 생략해 건수가 잘리지 않게 한다. */
+      var label = (future > 0 && count / future < 0.08) ? '회차' : suffix[i];
+      setText('tl-count-' + i, fmt(count) + label);
       if (segs[i]) segs[i].style.flexGrow = String(Math.max(count, future * 0.06, 1));
     });
     setText('tl-total', '개강 예정 ' + fmt(future) + '회차 분포');
